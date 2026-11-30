@@ -1,0 +1,22 @@
+[project]
+name = "cinematch-ml"
+version = "0.0.0"
+description = "CineMatch AI offline machine-learning pipeline (training, features, evaluation)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.5,<3",
+  "pandas>=3.1,<4",
+  "scipy>=1.18,<2",
+  "scikit-learn>=1.9,<2",
+  "rapidfuzz>=3.14,<4",
+  "pyarrow>=26,<27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+# Phase 0B: dependency/config only. No package is built or installed from this file yet,
+# and the existing folders (training, features, evaluation, models, notebooks) are unchanged.
+[tool.pytest.ini_options]
+testpaths = ["../tests/machine-learning", "../tests/backend"]
+pythonpath = ["."]

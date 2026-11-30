@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* Shared cinema palette and semantic UI tokens. */
+:root {
+  --cm-bg: #05070d;
+  --cm-surface-1: #0b1020;
+  --cm-surface-2: #111827;
+  --cm-surface-3: #182235;
+  --cm-border: #263247;
+  --cm-text: #f8fafc;
+  --cm-text-2: #a1aec3;
+  --cm-text-3: #939fb4;
+  --cm-primary: #00e5ff;
+  --cm-primary-hover: #76f2ff;
+  --cm-on-primary: #05070d;
+  --cm-ai: #8b5cf6;
+  --cm-ai-text: #ccb7ff;
+  --cm-blue: #3b82f6;
+  --cm-gold: #f2ba63;
+  --cm-coral: #f04f5c;
+  --cm-coral-text: #ff6b76;
+  --cm-success: #4ade80;
+  --cm-info: #60a5fa;
+  --cm-focus: var(--cm-primary);
+  --cm-scrim: rgba(5, 7, 13, 0.92);
+  --cm-radius-sm: 6px;
+  --cm-radius-md: 10px;
+  --cm-radius-lg: 16px;
+  --cm-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --cm-dur-fast: 160ms;
+  --cm-dur-base: 200ms;
+  --cm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --cm-bottom-nav: 60px;
+}
+
+@theme inline {
+  --color-bg: var(--cm-bg);
+  --color-surface-1: var(--cm-surface-1);
+  --color-surface-2: var(--cm-surface-2);
+  --color-surface-3: var(--cm-surface-3);
+  --color-line: var(--cm-border);
+  --color-ink: var(--cm-text);
+  --color-ink-2: var(--cm-text-2);
+  --color-ink-3: var(--cm-text-3);
+  --color-primary: var(--cm-primary);
+  --color-gold: var(--cm-gold);
+  --color-coral: var(--cm-coral);
+  --color-coral-text: var(--cm-coral-text);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--cm-bg);
+  scroll-padding-block: 5.5rem calc(var(--cm-bottom-nav) + env(safe-area-inset-bottom) + .75rem);
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1000px 500px at 85% -20%, #142651, transparent 70%), var(--cm-bg);
+  color: var(--cm-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(var(--cm-bottom-nav) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--cm-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  background: var(--cm-primary);
+  color: var(--cm-on-primary);
+  padding: 10px 14px;
+  border-radius: var(--cm-radius-md);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Horizontal rails: native scroll-snap, swipe on touch. */
+.rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cm-border) transparent;
+  padding: 7px 4px 12px;
+  overscroll-behavior-x: contain;
+}
+.rail > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+.poster-frame {
+  aspect-ratio: 2 / 3;
+  background: var(--cm-surface-2);
+  border-radius: var(--cm-radius-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.card-lift {
+  transition:
+    transform var(--cm-dur-fast) var(--cm-ease),
+    box-shadow var(--cm-dur-fast) var(--cm-ease);
+}
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cm-shadow-2);
+  }
+}
+.card-lift:active {
+  transform: scale(0.98);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--cm-surface-2) 25%, var(--cm-surface-3) 50%, var(--cm-surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: var(--cm-radius-md);
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Component classes live in the components layer so Tailwind utilities (justify-start, pl-10, ...) can override them. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    white-space: nowrap;
+    border-radius: var(--cm-radius-md);
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background var(--cm-dur-fast) var(--cm-ease),
+      border-color var(--cm-dur-fast) var(--cm-ease),
+      color var(--cm-dur-fast) var(--cm-ease),
+      transform 150ms var(--cm-ease);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--cm-primary);
+    color: var(--cm-on-primary);
+  }
+  .btn-primary:hover:not([disabled]) {
+    background: var(--cm-primary-hover);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--cm-text);
+    border-color: var(--cm-border);
+  }
+  .btn-secondary:hover:not([disabled]) {
+    background: var(--cm-surface-2);
+  }
+  .btn-danger {
+    background: var(--cm-coral);
+    color: var(--cm-on-primary);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cm-text-2);
+  }
+  .btn-ghost:hover {
+    color: var(--cm-text);
+    background: var(--cm-surface-2);
+  }
+
+  .input {
+    min-height: 44px;
+    width: 100%;
+    background: var(--cm-surface-2);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-md);
+    color: var(--cm-text);
+    padding: 0 14px;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--cm-primary);
+    box-shadow: 0 0 0 3px #00e5ff38;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: var(--cm-surface-2);
+    color: var(--cm-text-2);
+    border: 1px solid var(--cm-border);
+  }
+
+  .panel {
+    background: var(--cm-surface-2);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-lg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.fade-in {
+  animation: fade-in 200ms var(--cm-ease) both;
+}
+
+/* Reduced motion: remove non-essential movement, keep content visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}

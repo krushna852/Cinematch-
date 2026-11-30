@@ -1,0 +1,60 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local configuration and secrets: only reviewed placeholder templates may be committed
+.env
+.env.*
+!.env.example
+!deployment/hostinger/.env.production.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+
+# InsForge CLI link (contains an admin key)
+.insforge/
+
+# Data derived from MovieLens (not redistributable) and caches
+data/raw/
+data/processed/
+data/local-pg/
+data/tmdb-cache/
+apps/web-app/.data/
+machine-learning/models/artifacts/
+*.pkl
+*.joblib
+*.npy
+*.parquet
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Test output and logs
+test-results/
+playwright-report/
+*.log
+
+# Local tooling and release output
+.tools/
+release/
+release-archives/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

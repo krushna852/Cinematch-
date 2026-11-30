@@ -1,0 +1,17 @@
+{
+  "name": "cinematch-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CineMatch AI - ML-powered movie discovery platform (npm workspace root).",
+  "workspaces": ["apps/*"],
+  "engines": { "node": ">=24.0.0 <25", "npm": ">=11" },
+  "scripts": {
+    "dev": "npm run dev -w apps/web-app",
+    "build": "npm run build -w apps/web-app",
+    "start": "npm run start -w apps/web-app",
+    "lint": "npm run lint -w apps/web-app",
+    "typecheck": "npm run typecheck -w apps/web-app",
+    "test": "npm run test -w apps/web-app",
+    "test:e2e": "npm run test:e2e -w apps/web-app"
+  }
+}
